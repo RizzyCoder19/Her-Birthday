@@ -1,0 +1,862 @@
+/* Dark Gothic Romance Theme */
+:root {
+    --primary-dark: #0d0d0d;
+    --secondary-dark: #1a1a1a;
+    --accent-purple: #2d1b69;
+    --accent-crimson: #8b0000;
+    --accent-silver: #c0c0c0;
+    --accent-gold: #ffd700;
+    --text-light: #f5f5f5;
+    --text-muted: #a0a0a0;
+    --text-glow: #ff69b4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    background: var(--primary-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(45, 27, 105, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+}
+
+/* Background Music */
+#background-music {
+    display: none;
+}
+
+/* Navigation Controls */
+.nav-controls {
+    position: fixed;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 100;
+    opacity: 0;
+    animation: fadeInControls 1s ease-in-out 3s forwards;
+}
+
+.nav-btn {
+    display: block;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-crimson));
+    color: var(--text-light);
+    border: 2px solid var(--accent-silver);
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(45, 27, 105, 0.5);
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes fadeInControls {
+    0% { opacity: 0; transform: translate(-100%, -50%); }
+    100% { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* Progress Indicator */
+.progress-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    opacity: 0;
+    animation: fadeInProgress 1s ease-in-out 4s forwards;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-crimson));
+    width: 20%;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+@keyframes fadeInProgress {
+    0% { opacity: 0; transform: translateX(100%); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Page Structure */
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 2;
+}
+
+.page-content {
+    max-width: 900px;
+    width: 90%;
+    padding: 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.9), rgba(26, 26, 26, 0.9));
+    border-radius: 20px;
+    border: 2px solid var(--accent-purple);
+    box-shadow:
+        0 0 50px rgba(45, 27, 105, 0.3),
+        inset 0 0 50px rgba(255, 215, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Typography */
+.page-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5em;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(45deg, var(--accent-gold), var(--accent-crimson));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-subtitle {
+    font-size: 1.3em;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Welcome Page */
+.welcome-content {
+    margin-top: 40px;
+}
+
+.welcome-text {
+    font-size: 1.2em;
+    color: var(--text-light);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.continue-btn {
+    background: linear-gradient(135deg, var(--accent-crimson), var(--accent-purple));
+    color: var(--text-light);
+    border: 2px solid var(--accent-gold);
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cinzel', serif;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.continue-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+/* Gothic Letter */
+.gothic-letter {
+    position: relative;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(45, 27, 105, 0.3));
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--accent-silver);
+    margin: 30px 0;
+    box-shadow: inset 0 0 30px rgba(192, 192, 192, 0.1);
+}
+
+.letter-wax-seal {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    font-size: 2em;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.letter-address {
+    font-size: 1.3em;
+    color: var(--accent-crimson);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.letter-body {
+    font-size: 1.1em;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: var(--text-light);
+    text-align: left;
+}
+
+.letter-signature {
+    font-size: 1.2em;
+    color: var(--accent-gold);
+    margin-top: 25px;
+    font-style: italic;
+    text-align: right;
+}
+
+/* Games Grid */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.game-card {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(45, 27, 105, 0.4));
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--accent-purple);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(45, 27, 105, 0.3);
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+    border-color: var(--accent-gold);
+}
+
+.game-card h3 {
+    color: var(--accent-crimson);
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    font-family: 'Cinzel', serif;
+}
+
+.game-btn {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-crimson));
+    color: var(--text-light);
+    border: 2px solid var(--accent-silver);
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Crimson Text', serif;
+    margin-top: 20px;
+}
+
+.game-btn:hover {
+    background: linear-gradient(135deg, var(--accent-crimson), var(--accent-gold));
+    transform: translateY(-2px);
+}
+
+/* Page Navigation */
+.page-navigation {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Surprise Styles */
+.surprise-btn {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-crimson));
+    color: var(--primary-dark);
+    border: 3px solid var(--accent-silver);
+    padding: 20px 40px;
+    border-radius: 30px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cinzel', serif;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 35px rgba(139, 0, 0, 0.7);
+}
+
+.mystery-box {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(139, 0, 0, 0.3));
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--accent-gold);
+    margin-top: 20px;
+}
+
+.mystery-box h3 {
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+}
+
+/* Battlefield Game */
+.battlefield-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(45, 27, 105, 0.3) 0%, transparent 100%);
+    border-radius: 15px;
+    border: 3px solid var(--accent-purple);
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: inset 0 0 50px rgba(45, 27, 105, 0.5);
+}
+
+.fighter-jet {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 15px var(--accent-gold));
+    z-index: 10;
+}
+
+.fighter-jet:hover {
+    transform: translateX(-50%) scale(1.1);
+    filter: drop-shadow(0 0 25px var(--accent-crimson));
+}
+
+.hearts-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.heart-star {
+    position: absolute;
+    font-size: 2.5em;
+    color: var(--accent-crimson);
+    animation: floatHeart 4s linear infinite;
+    filter: drop-shadow(0 0 10px var(--accent-crimson));
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(100%) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100%) rotate(360deg); opacity: 0; }
+}
+
+.arrows-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.arrow {
+    position: absolute;
+    font-size: 2em;
+    color: var(--accent-gold);
+    animation: shoot 2s linear forwards;
+    filter: drop-shadow(0 0 10px var(--accent-gold));
+}
+
+@keyframes shoot {
+    0% { transform: translateY(0) translateX(-50%); opacity: 1; }
+    100% { transform: translateY(-400px) translateX(-50%); opacity: 0; }
+}
+
+.photo-reveal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid var(--accent-gold);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+    z-index: 20;
+    background: var(--primary-dark);
+}
+
+.photo-reveal img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-crimson);
+    animation: burst 1.5s ease-out forwards;
+    border-radius: 50%;
+}
+
+@keyframes burst {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx, 0), var(--ty, 0)) scale(1) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Game Instructions */
+.game-instructions {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(45, 27, 105, 0.2));
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--accent-gold);
+}
+
+.game-instructions p {
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0;
+}
+
+/* Hidden Class */
+.hidden {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.5em;
+    }
+
+    .page-content {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        padding: 20px;
+    }
+
+    .battlefield-container {
+        height: 300px;
+    }
+
+    .fighter-jet {
+        font-size: 3em;
+        bottom: 30px;
+    }
+
+    .nav-controls {
+        left: 10px;
+    }
+
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .progress-container {
+        right: 10px;
+    }
+
+    .progress-bar {
+        width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 2em;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+
+    .gothic-letter {
+        padding: 25px;
+    }
+
+    .battlefield-container {
+        height: 250px;
+    }
+}
+
+ / *   M e m o r y   G a m e   C a r d s   * / 
+ . m e m o r y - b o a r d   { 
+         d i s p l a y :   g r i d ; 
+         g r i d - t e m p l a t e - c o l u m n s :   r e p e a t ( 4 ,   1 f r ) ; 
+         g a p :   1 5 p x ; 
+         m a r g i n :   2 0 p x   0 ; 
+         m a x - w i d t h :   4 0 0 p x ; 
+         m a r g i n :   2 0 p x   a u t o ; 
+ } 
+ 
+ . m e m o r y - c a r d   { 
+         w i d t h :   8 0 p x ; 
+         h e i g h t :   8 0 p x ; 
+         p e r s p e c t i v e :   1 0 0 0 p x ; 
+         c u r s o r :   p o i n t e r ; 
+ } 
+ 
+ . m e m o r y - c a r d - i n n e r   { 
+         p o s i t i o n :   r e l a t i v e ; 
+         w i d t h :   1 0 0 % ; 
+         h e i g h t :   1 0 0 % ; 
+         t e x t - a l i g n :   c e n t e r ; 
+         t r a n s i t i o n :   t r a n s f o r m   0 . 6 s ; 
+         t r a n s f o r m - s t y l e :   p r e s e r v e - 3 d ; 
+ } 
+ 
+ . m e m o r y - c a r d . f l i p p e d   . m e m o r y - c a r d - i n n e r   { 
+         t r a n s f o r m :   r o t a t e Y ( 1 8 0 d e g ) ; 
+ } 
+ 
+ . m e m o r y - c a r d - f r o n t , 
+ . m e m o r y - c a r d - b a c k   { 
+         p o s i t i o n :   a b s o l u t e ; 
+         w i d t h :   1 0 0 % ; 
+         h e i g h t :   1 0 0 % ; 
+         - w e b k i t - b a c k f a c e - v i s i b i l i t y :   h i d d e n ; 
+         b a c k f a c e - v i s i b i l i t y :   h i d d e n ; 
+         b o r d e r - r a d i u s :   1 0 p x ; 
+         d i s p l a y :   f l e x ; 
+         a l i g n - i t e m s :   c e n t e r ; 
+         j u s t i f y - c o n t e n t :   c e n t e r ; 
+         f o n t - s i z e :   2 e m ; 
+         b o x - s h a d o w :   0   4 p x   1 5 p x   r g b a ( 1 0 7 ,   7 0 ,   1 9 3 ,   0 . 4 ) ; 
+ } 
+ 
+ . m e m o r y - c a r d - f r o n t   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - a c c e n t - p u r p l e ) ,   v a r ( - - a c c e n t - c r i m s o n ) ) ; 
+         c o l o r :   v a r ( - - t e x t - l i g h t ) ; 
+ } 
+ 
+ . m e m o r y - c a r d - b a c k   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - a c c e n t - g o l d ) ,   v a r ( - - a c c e n t - c r i m s o n ) ) ; 
+         c o l o r :   v a r ( - - p r i m a r y - d a r k ) ; 
+         t r a n s f o r m :   r o t a t e Y ( 1 8 0 d e g ) ; 
+ } 
+ 
+ . m e m o r y - c a r d . m a t c h e d   . m e m o r y - c a r d - b a c k   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - a c c e n t - c r i m s o n ) ,   v a r ( - - a c c e n t - g o l d ) ) ; 
+         a n i m a t i o n :   m a t c h e d P u l s e   0 . 6 s   e a s e - i n - o u t ; 
+ } 
+ 
+ @ k e y f r a m e s   m a t c h e d P u l s e   { 
+         0 % ,   1 0 0 %   {   t r a n s f o r m :   r o t a t e Y ( 1 8 0 d e g )   s c a l e ( 1 ) ;   } 
+         5 0 %   {   t r a n s f o r m :   r o t a t e Y ( 1 8 0 d e g )   s c a l e ( 1 . 1 ) ;   } 
+ } 
+ 
+ / *   Q u i z   S t y l e s   * / 
+ . q u i z - q u e s t i o n   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 0 ,   0 ,   0 ,   0 . 8 ) ,   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 3 ) ) ; 
+         p a d d i n g :   2 5 p x ; 
+         b o r d e r - r a d i u s :   1 5 p x ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - p u r p l e ) ; 
+         m a r g i n :   2 0 p x   0 ; 
+ } 
+ 
+ . q u i z - q u e s t i o n   h 3   { 
+         c o l o r :   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n - b o t t o m :   1 5 p x ; 
+         f o n t - f a m i l y :   ' C i n z e l ' ,   s e r i f ; 
+ } 
+ 
+ . q u i z - q u e s t i o n   p   { 
+         c o l o r :   v a r ( - - t e x t - l i g h t ) ; 
+         m a r g i n - b o t t o m :   2 0 p x ; 
+         f o n t - s i z e :   1 . 1 e m ; 
+ } 
+ 
+ . q u i z - o p t i o n s   { 
+         d i s p l a y :   f l e x ; 
+         f l e x - d i r e c t i o n :   c o l u m n ; 
+         g a p :   1 0 p x ; 
+ } 
+ 
+ . q u i z - o p t i o n   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - s e c o n d a r y - d a r k ) ,   v a r ( - - a c c e n t - p u r p l e ) ) ; 
+         c o l o r :   v a r ( - - t e x t - l i g h t ) ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - s i l v e r ) ; 
+         p a d d i n g :   1 2 p x   2 0 p x ; 
+         b o r d e r - r a d i u s :   2 0 p x ; 
+         c u r s o r :   p o i n t e r ; 
+         t r a n s i t i o n :   a l l   0 . 3 s   e a s e ; 
+         f o n t - f a m i l y :   ' C r i m s o n   T e x t ' ,   s e r i f ; 
+         f o n t - s i z e :   1 e m ; 
+ } 
+ 
+ . q u i z - o p t i o n : h o v e r   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - a c c e n t - p u r p l e ) ,   v a r ( - - a c c e n t - c r i m s o n ) ) ; 
+         t r a n s f o r m :   t r a n s l a t e Y ( - 2 p x ) ; 
+         b o x - s h a d o w :   0   0   1 5 p x   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 5 ) ; 
+ } 
+ 
+ . q u i z - f e e d b a c k   { 
+         m a r g i n - t o p :   1 5 p x ; 
+         p a d d i n g :   1 5 p x ; 
+         b o r d e r - r a d i u s :   1 0 p x ; 
+         f o n t - w e i g h t :   6 0 0 ; 
+ } 
+ 
+ . q u i z - f e e d b a c k . c o r r e c t   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 3 ) ,   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 2 ) ) ; 
+         c o l o r :   v a r ( - - a c c e n t - g o l d ) ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - g o l d ) ; 
+ } 
+ 
+ . q u i z - f e e d b a c k . i n c o r r e c t   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 3 ) ,   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 2 ) ) ; 
+         c o l o r :   v a r ( - - a c c e n t - c r i m s o n ) ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - c r i m s o n ) ; 
+ } 
+ 
+ . e x p l a n a t i o n   { 
+         f o n t - s i z e :   0 . 9 e m ; 
+         f o n t - s t y l e :   i t a l i c ; 
+         m a r g i n - t o p :   1 0 p x ; 
+         c o l o r :   v a r ( - - t e x t - m u t e d ) ; 
+ } 
+ 
+ . q u i z - r e s u l t s   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 0 ,   0 ,   0 ,   0 . 9 ) ,   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 3 ) ) ; 
+         p a d d i n g :   3 0 p x ; 
+         b o r d e r - r a d i u s :   1 5 p x ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n :   2 0 p x   0 ; 
+ } 
+ 
+ . f i n a l - s c o r e   { 
+         c o l o r :   v a r ( - - a c c e n t - g o l d ) ; 
+         f o n t - s i z e :   1 . 3 e m ; 
+         m a r g i n :   1 5 p x   0 ; 
+ } 
+ 
+ . r e s u l t - m e s s a g e   { 
+         c o l o r :   v a r ( - - t e x t - l i g h t ) ; 
+         f o n t - s i z e :   1 . 1 e m ; 
+         m a r g i n - b o t t o m :   2 0 p x ; 
+ } 
+ 
+ . q u i z - r e s t a r t   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - a c c e n t - c r i m s o n ) ,   v a r ( - - a c c e n t - g o l d ) ) ; 
+         c o l o r :   v a r ( - - p r i m a r y - d a r k ) ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - s i l v e r ) ; 
+         p a d d i n g :   1 2 p x   2 5 p x ; 
+         b o r d e r - r a d i u s :   2 0 p x ; 
+         c u r s o r :   p o i n t e r ; 
+         t r a n s i t i o n :   a l l   0 . 3 s   e a s e ; 
+         f o n t - f a m i l y :   ' C i n z e l ' ,   s e r i f ; 
+         f o n t - s i z e :   1 e m ; 
+ } 
+ 
+ . q u i z - r e s t a r t : h o v e r   { 
+         t r a n s f o r m :   t r a n s l a t e Y ( - 2 p x ) ; 
+         b o x - s h a d o w :   0   0   2 0 p x   r g b a ( 2 5 5 ,   2 1 5 ,   0 ,   0 . 6 ) ; 
+ } 
+ 
+ / *   T i m e d   S u r p r i s e s   * / 
+ . t i m e d - s u r p r i s e   { 
+         p o s i t i o n :   f i x e d ; 
+         t o p :   5 0 % ; 
+         l e f t :   5 0 % ; 
+         t r a n s f o r m :   t r a n s l a t e ( - 5 0 % ,   - 5 0 % ) ; 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 9 ) ,   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 9 ) ) ; 
+         b o r d e r :   3 p x   s o l i d   v a r ( - - a c c e n t - g o l d ) ; 
+         b o r d e r - r a d i u s :   2 0 p x ; 
+         p a d d i n g :   3 0 p x ; 
+         z - i n d e x :   1 0 0 0 ; 
+         b o x - s h a d o w :   0   0   4 0 p x   r g b a ( 2 5 5 ,   2 1 5 ,   0 ,   0 . 6 ) ; 
+         a n i m a t i o n :   s u r p r i s e P u l s e   2 s   e a s e - i n - o u t   i n f i n i t e ; 
+ } 
+ 
+ @ k e y f r a m e s   s u r p r i s e P u l s e   { 
+         0 % ,   1 0 0 %   {   t r a n s f o r m :   t r a n s l a t e ( - 5 0 % ,   - 5 0 % )   s c a l e ( 1 ) ;   } 
+         5 0 %   {   t r a n s f o r m :   t r a n s l a t e ( - 5 0 % ,   - 5 0 % )   s c a l e ( 1 . 0 5 ) ;   } 
+ } 
+ 
+ . s u r p r i s e - c o n t e n t   h 3   { 
+         c o l o r :   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n - b o t t o m :   1 5 p x ; 
+         f o n t - f a m i l y :   ' C i n z e l ' ,   s e r i f ; 
+ } 
+ 
+ . s u r p r i s e - c o n t e n t   p   { 
+         c o l o r :   v a r ( - - t e x t - l i g h t ) ; 
+         f o n t - s t y l e :   i t a l i c ; 
+         t e x t - a l i g n :   c e n t e r ; 
+ } 
+ 
+ / *   F l o a t i n g   L o v e   M e s s a g e s   * / 
+ . f l o a t i n g - l o v e - m e s s a g e   { 
+         a n i m a t i o n :   m e s s a g e F l o a t   4 s   e a s e - i n - o u t   f o r w a r d s ; 
+ } 
+ 
+ @ k e y f r a m e s   m e s s a g e F l o a t   { 
+         0 %   { 
+                 o p a c i t y :   0 ; 
+                 t r a n s f o r m :   t r a n s l a t e Y ( 2 0 p x )   s c a l e ( 0 . 8 ) ; 
+         } 
+         2 0 % ,   8 0 %   { 
+                 o p a c i t y :   1 ; 
+                 t r a n s f o r m :   t r a n s l a t e Y ( 0 )   s c a l e ( 1 ) ; 
+         } 
+         1 0 0 %   { 
+                 o p a c i t y :   0 ; 
+                 t r a n s f o r m :   t r a n s l a t e Y ( - 2 0 p x )   s c a l e ( 0 . 8 ) ; 
+         } 
+ } 
+ 
+ / *   M y s t e r y   M e s s a g e s   * / 
+ . m y s t e r y - m e s s a g e   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 0 ,   0 ,   0 ,   0 . 8 ) ,   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 3 ) ) ; 
+         p a d d i n g :   2 5 p x ; 
+         b o r d e r - r a d i u s :   1 5 p x ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n :   2 0 p x   0 ; 
+         t e x t - a l i g n :   c e n t e r ; 
+ } 
+ 
+ . m y s t e r y - m e s s a g e   h 3   { 
+         c o l o r :   v a r ( - - a c c e n t - c r i m s o n ) ; 
+         m a r g i n - b o t t o m :   1 0 p x ; 
+         f o n t - f a m i l y :   ' C i n z e l ' ,   s e r i f ; 
+ } 
+ 
+ . m y s t e r y - m e s s a g e   p   { 
+         c o l o r :   v a r ( - - t e x t - m u t e d ) ; 
+         f o n t - s t y l e :   i t a l i c ; 
+ } 
+ 
+ / *   F i n a l   S u r p r i s e   * / 
+ . f i n a l - s u r p r i s e   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 0 ,   0 ,   0 ,   0 . 9 ) ,   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 4 ) ) ; 
+         p a d d i n g :   3 0 p x ; 
+         b o r d e r - r a d i u s :   1 5 p x ; 
+         b o r d e r :   3 p x   s o l i d   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n :   2 0 p x   0 ; 
+         t e x t - a l i g n :   c e n t e r ; 
+ } 
+ 
+ . s u r p r i s e - s y m b o l   { 
+         f o n t - s i z e :   3 e m ; 
+         m a r g i n - b o t t o m :   1 5 p x ; 
+         f i l t e r :   d r o p - s h a d o w ( 0   0   1 0 p x   v a r ( - - a c c e n t - g o l d ) ) ; 
+ } 
+ 
+ . f i n a l - s u r p r i s e   h 2   { 
+         c o l o r :   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n - b o t t o m :   1 5 p x ; 
+         f o n t - f a m i l y :   ' C i n z e l ' ,   s e r i f ; 
+ } 
+ 
+ . f i n a l - s u r p r i s e   p   { 
+         c o l o r :   v a r ( - - t e x t - l i g h t ) ; 
+         m a r g i n - b o t t o m :   2 0 p x ; 
+         l i n e - h e i g h t :   1 . 6 ; 
+ } 
+ 
+ . l o v e - p o e m   { 
+         b a c k g r o u n d :   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 2 ) ; 
+         p a d d i n g :   2 0 p x ; 
+         b o r d e r - r a d i u s :   1 0 p x ; 
+         b o r d e r - l e f t :   4 p x   s o l i d   v a r ( - - a c c e n t - g o l d ) ; 
+         m a r g i n :   2 0 p x   0 ; 
+         f o n t - s t y l e :   i t a l i c ; 
+ } 
+ 
+ . l o v e - p o e m   p   { 
+         c o l o r :   v a r ( - - t e x t - m u t e d ) ; 
+         m a r g i n :   0 ; 
+         l i n e - h e i g h t :   1 . 4 ; 
+ } 
+ 
+ . s u r p r i s e - a g a i n   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   v a r ( - - a c c e n t - g o l d ) ,   v a r ( - - a c c e n t - c r i m s o n ) ) ; 
+         c o l o r :   v a r ( - - p r i m a r y - d a r k ) ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - s i l v e r ) ; 
+         p a d d i n g :   1 2 p x   2 5 p x ; 
+         b o r d e r - r a d i u s :   2 0 p x ; 
+         c u r s o r :   p o i n t e r ; 
+         t r a n s i t i o n :   a l l   0 . 3 s   e a s e ; 
+         f o n t - f a m i l y :   ' C i n z e l ' ,   s e r i f ; 
+         f o n t - s i z e :   1 e m ; 
+         m a r g i n - t o p :   1 5 p x ; 
+ } 
+ 
+ . s u r p r i s e - a g a i n : h o v e r   { 
+         t r a n s f o r m :   t r a n s l a t e Y ( - 2 p x ) ; 
+         b o x - s h a d o w :   0   0   2 0 p x   r g b a ( 2 5 5 ,   2 1 5 ,   0 ,   0 . 6 ) ; 
+ } 
+ 
+ / *   M y s t e r y   H i n t   * / 
+ . m y s t e r y - h i n t   { 
+         b a c k g r o u n d :   l i n e a r - g r a d i e n t ( 1 3 5 d e g ,   r g b a ( 1 3 9 ,   0 ,   0 ,   0 . 2 ) ,   r g b a ( 4 5 ,   2 7 ,   1 0 5 ,   0 . 2 ) ) ; 
+         p a d d i n g :   2 0 p x ; 
+         b o r d e r - r a d i u s :   1 0 p x ; 
+         b o r d e r :   2 p x   s o l i d   v a r ( - - a c c e n t - p u r p l e ) ; 
+         m a r g i n :   2 0 p x   0 ; 
+         t e x t - a l i g n :   c e n t e r ; 
+ } 
+ 
+ . m y s t e r y - h i n t   p   { 
+         c o l o r :   v a r ( - - t e x t - m u t e d ) ; 
+         f o n t - s t y l e :   i t a l i c ; 
+         m a r g i n :   0 ; 
+ }  
+ 

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Romance Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IAAAAAEAAQARAAAAEAAAAAEACABkYXRhAgAAAAEA" type="audio/wav">
+        <!-- Fallback for browsers that don't support the audio element -->
+    </audio>
+
+    <!-- Navigation Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevPage()" title="Previous Page">‹</button>
+        <button class="nav-btn" onclick="nextPage()" title="Next Page">›</button>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">1 / 5</div>
+    </div>
+
+    <!-- Page 1: Welcome -->
+    <div class="page" id="page-1">
+        <div class="page-content">
+            <h1 class="page-title">Welcome to Our Dark Romance</h1>
+            <p class="page-subtitle">A journey through shadows and starlight</p>
+            <div class="welcome-content">
+                <p class="welcome-text">
+                    In the velvet darkness of eternity, where shadows dance with starlight,
+                    our love story unfolds like a midnight bloom. Each moment with you
+                    is a verse in our eternal poem, written in whispers and sealed with
+                    a kiss that defies the dawn.
+                </p>
+                <button class="continue-btn" onclick="nextPage()">
+                    Begin Our Journey
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Gothic Love Letter -->
+    <div class="page" id="page-2">
+        <div class="page-content">
+            <h1 class="page-title">A Letter from the Shadows</h1>
+            <p class="page-subtitle">Words written in midnight ink</p>
+            <div class="gothic-letter">
+                <div class="letter-wax-seal">🖤</div>
+                <div class="letter-address">To My Eternal Love,</div>
+                <div class="letter-body">
+                    In the quiet hours when the world sleeps beneath a blanket of stars,
+                    my thoughts turn to you like shadows seeking light. You are the mystery
+                    that calls to my soul, the darkness that feels like home, the love that
+                    burns brighter than any star in the velvet night.
+                    <br><br>
+                    Every moment without you is an eternity, yet every moment with you
+                    stretches time itself. You are my midnight confession, my whispered
+                    prayer, my heart's deepest truth.
+                    <br><br>
+                    In this dance of shadows and light, you are my perfect partner,
+                    my eternal companion, my love that defies the dawn.
+                </div>
+                <div class="letter-signature">
+                    Forever yours,<br>
+                    Your Dark Romantic
+                </div>
+            </div>
+            <div class="page-navigation">
+                <button class="nav-btn" onclick="prevPage()">‹</button>
+                <button class="nav-btn" onclick="nextPage()">›</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Games -->
+    <div class="page" id="page-3">
+        <div class="page-content">
+            <h1 class="page-title">Games of the Heart</h1>
+            <p class="page-subtitle">Test your knowledge of our dark romance</p>
+            <div class="games-grid">
+                <div class="game-card">
+                    <h3>🖤 Memory of Shadows</h3>
+                    <p>Match the symbols of our love story</p>
+                    <button class="game-btn" id="start-memory">Begin Memory Game</button>
+                    <div id="memory-board" class="memory-board"></div>
+                </div>
+                <div class="game-card">
+                    <h3>💀 Gothic Love Quiz</h3>
+                    <p>How well do you know our dark romance?</p>
+                    <button class="game-btn" id="start-quiz">Start Quiz</button>
+                    <div id="quiz-questions"></div>
+                </div>
+            </div>
+            <div class="page-navigation">
+                <button class="nav-btn" onclick="prevPage()">‹</button>
+                <button class="nav-btn" onclick="nextPage()">›</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Fighter Jet Game -->
+    <div class="page" id="page-4">
+        <div class="page-content">
+            <h1 class="page-title">Battlefield of Love</h1>
+            <p class="page-subtitle">Defend our love against the stars</p>
+            <div class="game-instructions">
+                <p>💀 Click the fighter jet to shoot arrows at the falling hearts. Hit 5 hearts to reveal a special surprise!</p>
+            </div>
+            <div class="battlefield-container">
+                <div class="fighter-jet" id="fighter-jet" title="Click to shoot!">🚀</div>
+                <div class="hearts-container" id="hearts-container"></div>
+                <div class="arrows-container" id="arrows-container"></div>
+                <div class="photo-reveal hidden" id="photo-reveal">
+                    <!-- Photo will be revealed here -->
+                </div>
+                <div class="confetti-container" id="confetti-container"></div>
+            </div>
+            <button class="game-btn" onclick="restartGame()">Restart Battle</button>
+            <div class="page-navigation">
+                <button class="nav-btn" onclick="prevPage()">‹</button>
+                <button class="nav-btn" onclick="nextPage()">›</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Surprises -->
+    <div class="page" id="page-5">
+        <div class="page-content">
+            <h1 class="page-title">Mysteries of the Night</h1>
+            <p class="page-subtitle">Unlock the secrets of our dark romance</p>
+            <button class="surprise-btn" id="surprise-btn">
+                💀 Open Mystery Box
+            </button>
+            <div id="surprise-reveal" class="mystery-box">
+                <div class="mystery-hint">
+                    <p>💀 Click the mystery box to unlock secrets of our dark romance...</p>
+                </div>
+            </div>
+            <div class="page-navigation">
+                <button class="nav-btn" onclick="prevPage()">‹</button>
+                <button class="nav-btn" onclick="nextPage()" style="opacity: 0.5; cursor: not-allowed;" disabled>›</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="games.js"></script>
+    <script src="fighter-game.js"></script>
+    <script src="surprises.js"></script>
+</body>
+</html>
